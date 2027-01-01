@@ -1,0 +1,28 @@
+# pymom-native: the C++ part of pymom (D163, WP-10a). It installs the one module pymom_native.
+# Without a C++ compiler `uv run` fails while the module is in the group dev; `--no-group dev` works.
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pymom-native"
+version = "0.0.0"
+description = "C++ matrix fill and solve of pymom"
+requires-python = ">=3.12,<3.13"
+license = "GPL-3.0-or-later"
+# SciPy: the addresses of BLAS and LAPACK; threadpoolctl: its threads off during a solve (WP-10b, Q471;
+# older versions do not find the library of SciPy)
+dependencies = ["scipy", "threadpoolctl>=3.5"]
+
+[tool.scikit-build]
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+wheel.packages = []
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "CMakeLists.txt" },
+    { file = "src/**/*.cpp" },
+    { file = "src/**/*.hpp" },
+]
